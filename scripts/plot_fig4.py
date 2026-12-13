@@ -178,10 +178,19 @@ def set_legend(ax, loc="best", ncol=1):
 # ============================================================
 # Panels
 # ============================================================
-def panel_a(ax, ts, A0):
+F_IN = 0.5   # initial patch value (keep in sync with F_inside in src/parameters.h)
+
+
+def loss_rate_K(beta, f_in=F_IN):
+    """Uniform loss-rate bound lambda_K = alpha*K + ell, K = max(||F_in||, (1-B)_+) (Prop. 3.3)."""
+    K = max(f_in, max(0.0, 1.0 - beta * THETA ** M_EXP))
+    return ALPHA * K + ELL
+
+
+def panel_a(ax, ts, A0, beta):
     t = ts["t"]
     upper = A0 * np.exp(-ELL * t)
-    lower = A0 * np.exp(-(ALPHA + ELL) * t)
+    lower = ts["minA"][0] * np.exp(-loss_rate_K(beta) * t)
 
     ax.semilogy(t, ts["maxA"] + 1e-30, color=COLOR_A, lw=2.0,
                 label=r"$A_{\max}^{\rm num}(t)$", zorder=4)
@@ -190,7 +199,7 @@ def panel_a(ax, ts, A0):
     ax.semilogy(t, upper + 1e-30, color="k", ls="--", lw=1.1,
                 label=r"$A_0e^{-\ell t}$", zorder=5)
     ax.semilogy(t, lower + 1e-30, color="0.45", ls=":", lw=1.1,
-                label=r"$A_0e^{-(\alpha+\ell)t}$", zorder=5)
+                label=r"$A_{\min}e^{-(\alpha K+\ell)t}$", zorder=5)
 
     ax.set_title(r"(a)  Fungicide decay", fontweight="bold")
     ax.set_xlabel(r"time")
@@ -348,7 +357,7 @@ def main():
     fig, axes = plt.subplots(2, 2, figsize=(10.8, 8.0))
     fig.patch.set_facecolor("white")
 
-    panel_a(axes[0, 0], ts_ref, A0)
+    panel_a(axes[0, 0], ts_ref, A0, ref_beta)
     panel_b(axes[0, 1], ts_ref)
     panel_c(axes[1, 0], runs, A0)
     panel_d(axes[1, 1], A0, global_sum)

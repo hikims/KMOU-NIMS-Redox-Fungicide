@@ -130,10 +130,19 @@ def load_timeseries(ts_dir: Path, A0: float, beta: float) -> dict:
 # ============================================================
 # Panels
 # ============================================================
-def plot_A_panel(ax, ts, A0):
+F_IN = 0.5   # initial patch value (keep in sync with F_inside in src/parameters.h)
+
+
+def loss_rate_K(beta, f_in=F_IN):
+    """Uniform loss-rate bound lambda_K = alpha*K + ell, K = max(||F_in||, (1-B)_+) (Prop. 3.3)."""
+    K = max(f_in, max(0.0, 1.0 - beta * THETA ** M_EXP))
+    return ALPHA * K + ELL
+
+
+def plot_A_panel(ax, ts, A0, beta):
     t = ts["t"]
     upper = A0 * np.exp(-ELL * t)
-    lower = A0 * np.exp(-(ALPHA + ELL) * t)
+    lower = ts["minA"][0] * np.exp(-loss_rate_K(beta) * t)
 
     ax.semilogy(t, ts["meanA"] + 1e-30, color=COLOR_A, lw=2.0,
                 label=r"$\bar A(t)$")
@@ -142,7 +151,7 @@ def plot_A_panel(ax, ts, A0):
     ax.semilogy(t, upper + 1e-30, color="k", ls="--", lw=1.0,
                 label=r"$A_0 e^{-\ell t}$")
     ax.semilogy(t, lower + 1e-30, color="0.45", ls=":", lw=1.0,
-                label=r"$A_0 e^{-(\alpha+\ell)t}$")
+                label=r"$A_{\min}e^{-(\alpha K+\ell)t}$")
     ax.set_ylim(1e-12, max(2 * A0, 1.5))
     ax.set_ylabel(r"$A(x,t)$")
 
@@ -203,12 +212,12 @@ def main():
     fig, axes = plt.subplots(2, 3, figsize=(13.5, 7.2), sharex=True)
 
     # Row 1: persistence
-    plot_A_panel(axes[0, 0], ts_II, A0)
+    plot_A_panel(axes[0, 0], ts_II, A0, beta_caseII)
     plot_R_panel(axes[0, 1], ts_II)
     plot_F_panel(axes[0, 2], ts_II, beta_caseII, F_ylim)
 
     # Row 2: extinction
-    plot_A_panel(axes[1, 0], ts_I, A0)
+    plot_A_panel(axes[1, 0], ts_I, A0, beta_caseI)
     plot_R_panel(axes[1, 1], ts_I)
     plot_F_panel(axes[1, 2], ts_I, beta_caseI, F_ylim)
 
