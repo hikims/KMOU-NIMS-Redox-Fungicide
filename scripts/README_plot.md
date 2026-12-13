@@ -103,7 +103,9 @@ Dose–time heatmaps of the normalized aggregate burden $\overline{M}(t)$ and
 the infected-area percentage $\mathcal{I}(t)$ in the persistence regime
 (β = 8, ℬ = 0.72).
 
-**Input.** `results/dose_time_map/B1_A0_Tobs_map.txt`, columns
+**Input.** `results/dose_time_map/B1_A0_Tobs_map.txt`, produced by
+`scripts/fig2_dose_time_map_exec.sh` (51 doses $A_0=0,0.1,\dots,5$, sampled every
+0.1 time units up to $t=100$), columns
 `A0  time  total_A  total_F  M_inf  area_percent  min_A  max_A  min_R  max_R  min_F  max_F  log10_total_F  log10_M_inf`.
 
 **Output.** `fig2.{pdf,eps,png}`, `fig2_Mbar_only.{pdf,eps,png}`,

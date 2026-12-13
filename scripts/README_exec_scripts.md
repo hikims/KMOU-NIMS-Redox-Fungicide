@@ -21,7 +21,8 @@ outputs under `results/` by default.
 | Script | Driver target | Paper item |
 |---|---|---|
 | `convergence_exec.sh` | `main_table_S1_S2_convergence` | Supplementary Tables S1–S2 and invariant diagnostics |
-| `dose_time_maps_exec.sh` | `main_fig2_table3_4_dose_time_maps` | Main Figure 2 and Table 2; historical filename kept |
+| `dose_time_maps_exec.sh` | `main_fig2_table3_4_dose_time_maps` | Main Table 2 (fixed-time threshold comparison); historical filename kept |
+| `fig2_dose_time_map_exec.sh` | `main_fig2_dose_time_map` | Main Figure 2 and Supplementary Table S3 (dose–time map, β = 8) |
 | `front_speed_exec.sh` | `main_fig6_front_speed` | Main Figure 6 and Table 3 |
 | `sensitivity_exec.sh` | `main_supp_figS2_S3_sensitivity_curves` | Legacy sensitivity curves; see note below |
 | `spatial_dynamics_exec.sh` | `main_fig5_spatial_dynamics` | Main Figure 5 |

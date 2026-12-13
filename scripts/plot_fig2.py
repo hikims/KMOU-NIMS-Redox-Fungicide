@@ -5,7 +5,7 @@ Figure 2: Dose-time map of finite-time practical suppression.
 
 Two panels:
     (a) Normalized aggregate burden  log10 Mbar(t)
-    (b) Infected-area fraction       A(t)  in %
+    (b) Infected-area fraction       I(t)  in %
 
 The dashed white contour in panel (a) marks Mbar = 2e-2, the representative
 finite-time suppression level discussed in Section 5.2 of the paper.
@@ -262,6 +262,7 @@ def make_two_panel_figure(df, out_dir, contour_level=MBAR_CONTOUR):
     im0 = ax0.pcolormesh(
         A0_grid, T_grid, p_log_mbar.to_numpy(),
         shading="auto", cmap="viridis",
+        edgecolors="none", linewidth=0, antialiased=False, rasterized=True,
     )
     cbar0 = fig.colorbar(im0, cax=cax0)
     style_colorbar(cbar0, r"$\log_{10}\overline{M}(t)$")
@@ -280,9 +281,10 @@ def make_two_panel_figure(df, out_dir, contour_level=MBAR_CONTOUR):
     im1 = ax1.pcolormesh(
         A0_grid, T_grid, p_area.to_numpy(),
         shading="auto", cmap="viridis",
+        edgecolors="none", linewidth=0, antialiased=False, rasterized=True,
     )
     cbar1 = fig.colorbar(im1, cax=cax1)
-    style_colorbar(cbar1, r"Infected-area fraction $\mathcal{A}(t)$ (%)")
+    style_colorbar(cbar1, r"Infected-area fraction $\mathcal{I}(t)$ (%)")
     ax1.set_xlabel(r"Initial fungicide dose $A_0$", fontsize=25)
     ax1.set_ylabel(r"Observation time $t$", fontsize=25)
     ax1.set_title(r"(b) Infected-area fraction", fontsize=24, fontweight="bold", pad=14)
@@ -310,6 +312,7 @@ def make_mbar_only_figure(df, out_dir, contour_level=MBAR_CONTOUR):
     im = ax.pcolormesh(
         A0_grid, T_grid, p_log_mbar.to_numpy(),
         shading="auto", cmap="viridis",
+        edgecolors="none", linewidth=0, antialiased=False, rasterized=True,
     )
     cbar = fig.colorbar(im, ax=ax, pad=0.035)
     style_colorbar(cbar, r"$\log_{10}\overline{M}(t)$")

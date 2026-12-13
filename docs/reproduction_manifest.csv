@@ -1,5 +1,6 @@
 Paper item,Driver filename,Shell driver,Config/input,Output data,Plotting script
-Main Figure 2 and Table 2,main_fig2_table3_4_dose_time_maps.cpp,scripts/dose_time_maps_exec.sh,configs/b2_cases.txt,results/dose_time_map/B1_A0_Tobs_map.txt and results/TierB/summary/B2_threshold_comparison_<machine>.txt,scripts/plot_fig2.py
+Main Figure 2 and Supplementary Table S3,main_fig2_dose_time_map.cpp,scripts/fig2_dose_time_map_exec.sh,"built-in A0=0,0.1,...,5.0; beta=8; t<=100",results/dose_time_map/B1_A0_Tobs_map.txt,scripts/plot_fig2.py
+Main Table 2,main_fig2_table3_4_dose_time_maps.cpp,scripts/dose_time_maps_exec.sh,configs/b2_cases.txt,results/TierB/summary/B2_threshold_comparison_<machine>.txt,none
 Main Figures 3-4,main_fig3_fig4_verification.cpp,scripts/time_exec.sh,command-line A0 and beta,results/time_series/,scripts/plot_fig3.py and scripts/plot_fig4.py
 Main Figure 5,main_fig5_spatial_dynamics.cpp,scripts/spatial_dynamics_exec.sh,"built-in A0={0,2.25,5} or CLI doses",results/fig5_rerun_A0_0_2p25_5/data/A0_*/field_*.dat,scripts/plot_fig5.py
 Main Figure 6 and Table 3,main_fig6_front_speed.cpp,scripts/front_speed_exec.sh,"command-line beta and doses; defaults beta=10, A0={0,2.25,5}",results/front_speed/front_beta_*_A0_*.dat and results/front_speed/summary_fig6.txt,scripts/plot_fig6.py

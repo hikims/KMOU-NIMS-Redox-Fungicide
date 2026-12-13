@@ -1,5 +1,6 @@
 /*
- * Driver for the main-manuscript Table 4 threshold comparison.
+ * Driver for the main-manuscript Table 2 threshold comparison.
+ * The Figure 2 dose--time map is produced by main_fig2_dose_time_map.cpp.
  * Historical filename retained.
  */
 #include "functions.hpp"

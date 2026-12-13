@@ -28,7 +28,8 @@ script.
 
 | Paper item | Driver | Shell driver | Plotting script |
 | --- | --- | --- | --- |
-| Main Fig. 2, Table 2 | `main_fig2_table3_4_dose_time_maps.cpp` | `dose_time_maps_exec.sh` | `plot_fig2.py` |
+| Main Fig. 2, Suppl. Table S3 | `main_fig2_dose_time_map.cpp` | `fig2_dose_time_map_exec.sh` | `plot_fig2.py` |
+| Main Table 2 | `main_fig2_table3_4_dose_time_maps.cpp` | `dose_time_maps_exec.sh` | — |
 | Main Figs. 3–4 | `main_fig3_fig4_verification.cpp` | `time_exec.sh` | `plot_fig3.py`, `plot_fig4.py` |
 | Main Fig. 5 | `main_fig5_spatial_dynamics.cpp` | `spatial_dynamics_exec.sh` | `plot_fig5.py` |
 | Main Fig. 6, Table 3 | `main_fig6_front_speed.cpp` | `front_speed_exec.sh` | `plot_fig6.py` |
@@ -41,6 +42,7 @@ Main Figure 1 is a schematic and is not produced by this repository.
 
 | Plotting script | Input under `results/` |
 | --- | --- |
+| `plot_fig2.py` | `dose_time_map/B1_A0_Tobs_map.txt` |
 | `plot_fig3.py`, `plot_fig4.py` | `time_series/A_R_F_timeseries/A0_<A0>_beta_<beta>.dat` |
 | `plot_fig4.py` (panel d) | `time_series/theorem_1_5_II/global_summary.txt` |
 | `plot_fig5.py` | `fig5_rerun_A0_0_2p25_5/data/A0_*/field_*.dat` |

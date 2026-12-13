@@ -71,7 +71,7 @@ build_target() {
 # Purpose:
 #   Run the B2 / analytical--numerical threshold-comparison driver.
 # Paper item:
-#   Main Table 4. The historical filename says dose-time maps, but the current
+#   Main Table 2. The historical filename says dose-time maps, but the current
 #   driver computes the finite-time threshold comparison at Tobs=12.
 # Driver:
 #   drivers/main_fig2_table3_4_dose_time_maps.cpp

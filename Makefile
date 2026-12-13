@@ -18,6 +18,7 @@ COMMON_SRC = src/functions.cpp src/initial.cpp
 BIN_DIR = bin
 
 TARGETS = \
+	main_fig2_dose_time_map \
 	main_fig2_table3_4_dose_time_maps \
 	main_fig3_fig4_verification \
 	main_fig5_spatial_dynamics \

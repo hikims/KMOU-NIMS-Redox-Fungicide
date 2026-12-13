@@ -2,7 +2,7 @@
 
 | File | Used by | Paper item |
 |---|---|---|
-| `b2_cases.txt` | `main_fig2_table3_4_dose_time_maps` | Main Figure 2 and Table 2 (fixed-time critical doses) |
+| `b2_cases.txt` | `main_fig2_table3_4_dose_time_maps` | Main Table 2 (fixed-time critical doses) |
 | `threshold_list.txt` | `main_supp_figS1_threshold` | Multiplicative factors on dA, dF, alpha for the parameter-dependence scan |
 | `list.txt` | `main_supp_figS1_threshold` | Dose scan feeding Supplementary Figures S1, S2 and S3 |
 
